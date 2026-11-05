@@ -72,28 +72,6 @@
     if (img.complete && !img.naturalWidth) hide();
   });
 
-  // ---------- Copiar e-mail ----------
-  // O endereço é lido do próprio link, então só precisa ser editado no HTML.
-  const emailLink = document.querySelector('.email');
-  const email = emailLink.getAttribute('href').replace('mailto:', '');
-  const copyStatus = document.querySelector('.copy-status');
-
-  document.querySelector('.copy-email').addEventListener('click', async () => {
-    try {
-      if (!navigator.clipboard) throw new Error('Clipboard indisponível');
-      await navigator.clipboard.writeText(email);
-      copyStatus.textContent = 'E-mail copiado! Vamos conversar.';
-    } catch {
-      // Sem acesso à área de transferência: seleciona o texto para o usuário copiar
-      copyStatus.textContent = `Selecione e copie: ${email}`;
-      const range = document.createRange();
-      range.selectNodeContents(emailLink);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-    }
-  });
-
   // ---------- Ticker: pausa a animação CSS quando sai da tela ----------
   const ticker = document.querySelector('.ticker-track');
   if (ticker && 'IntersectionObserver' in window) {
